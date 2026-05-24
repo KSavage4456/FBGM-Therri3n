@@ -16,23 +16,47 @@ the JSON schema and the folder taxonomy as the things that matter.
 
 ## Repository layout
 
-Files are organized by sport/league into top-level folders:
+Files are organized by sport/league into six top-level folders.
 
-- `NFL History/` — the bulk of the repo (~106 files). Year-by-year NFL league snapshots
-  organized into decade subfolders (`1920s/` … `2020s/`), named `<year> Update 1_4_22.json`.
-  These are **team-history files**: they contain franchise `teams` with `seasons` and
-  `stats` records but **no player array**. File size grows with the year (~13–18 MB)
-  because each accumulates more historical seasons.
-- `NFL-History-IRL-Rosters/` — full league files that **do** include a top-level
-  `players` array (real-life rosters for a season), plus an `Archive/` subfolder.
-- `NCAA-Base/` — college football base leagues (FBS, FCS, Division II/III).
-- `MISC-Football-Leagues/` — alternative/defunct football leagues (XFL, USFL, UFL, AAF,
-  WFL, AFL, NFL Europe, CFL, arena leagues, etc.), mostly `*_preseason.json` exports.
-- `Baseball/` — MLB and minor-league (Triple-A, Double-A, High-A, Single-A) base leagues
-  for Baseball GM (originally named `ZGMB_*`).
-- `Expansions/` — expansion-draft scenario files spanning multiple sports: NFL, IFL
-  (indoor football), WNBA (Basketball GM), and NHL (`ZGMH_*`, Hockey GM). These rely on
-  `scheduledEvents` to add/relocate teams over time.
+### `NFL History/` — the bulk of the repo (~106 files)
+Year-by-year NFL league snapshots covering seasons **1922–2023**, organized into decade
+subfolders `1920s/` … `2020s/`. Each decade holds ~10 files (the `2020s/` has 4, through
+2023); files are named `<year> Update 1_4_22.json` (the `1_4_22` is a shared export-date
+stamp, **not** a per-file version). These are **team-history files**: each contains all
+~80 franchise `teams` with their `seasons` and `stats` records but **no top-level
+`players` array**. File size grows with the year (~13 MB for 2004 → ~18 MB for 2023)
+because each later snapshot accumulates more historical seasons. One stray
+`FBGM_League_65_1921_preseason (1) (6).json` sits at the folder root (un-filed into a
+decade). A couple of decade folders also contain a 1-byte `d` cruft file (see below).
+
+### `NFL-History-IRL-Rosters/` — full roster files (3 files)
+Unlike the snapshots above, these full league files **do** include a top-level `players`
+array of real-life players for a season (e.g. ~697 players in the 1936 file). Two older
+files live in an `Archive/` subfolder. Use these as the reference for the player-bearing
+shape of the schema.
+
+### `NCAA-Base/` — college football base leagues (5 files)
+Starter leagues for the NCAA divisions: Division I FBS (a `2011 FBS NCAA.json` plus a
+`FBGM_Division_I_FBS_2021_preseason.json`), Division I FCS, Division II, and Division III.
+FBS files have ~130 teams; `numGames` is 12.
+
+### `MISC-Football-Leagues/` — alternative/defunct pro leagues (16 files)
+Mostly `FBGM_<LEAGUE>_<year>_preseason.json` exports for non-NFL football leagues: XFL
+(2001 and 2018–2020), USFL, UFL, AAF, WFL, AFL, SFL, FXFL, FCF, NFL Europe, CFL,
+LFA Mexico, National Arena League, The Spring League, and a `Ukrainian League of American
+Football` file (no extension).
+
+### `Baseball/` — Baseball GM leagues (5 files)
+MLB plus the four minor-league tiers: `MLB-Base`, `Triple-A-Base`, `Double-A-Base`,
+`High-A-Base.json`, `Single-A-Base.json`. Originally exported as `ZGMB_League_*` and
+renamed; MLB uses `numGames` 162. Note most of these have **no `.json` extension**.
+
+### `Expansions/` — multi-sport expansion-draft scenarios (4 files)
+One file each for several sports, distinguished by settings rather than folder: NFL
+(`NFL Expansion 1920-2022.json`, 50 teams), IFL indoor football (`IFL Expansion 09-23`,
+no extension), WNBA via **Basketball GM** (`WNBA Expansion.json`), and NHL via
+**Hockey GM** (`ZGMH_NHL_Expansion_1918_preseason (7).json`). These lean on
+`scheduledEvents` to add/relocate teams across seasons.
 
 ## ZenGM league file format (the schema)
 
